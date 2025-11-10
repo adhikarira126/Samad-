@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PASHTUSH - Luxury Pashminas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: white;
+            color: #333;
+        }
+
+        .banner {
+            background: linear-gradient(to right, #fef3c7, #fed7aa);
+            color: #78350f;
+            text-align: center;
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        header {
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 50;
+        }
+
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-family: serif;
+            font-weight: bold;
+            color: #78350f;
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+            font-size: 14px;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #333;
+            transition: color 0.3s;
+        }
+
+        nav button:hover {
+            color: #b45309;
+        }
+
+        .icons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .icon-btn:hover {
+            color: #b45309;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #78350f;
+            color: white;
+            font-size: 12px;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu {
+            display: none;
+            border-top: 1px solid #e5e7eb;
+            padding: 16px;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu button {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 8px 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .hero {
+            position: relative;
+            height: 600px;
+            background: linear-gradient(to bottom right, #fffbeb, #ffedd5);
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1601924357840-3b57c0c8d7ec?w=1600&h=900&fit=crop') center/cover;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            font-family: serif;
+            font-weight: bold;
+            color: #78350f;
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #374151;
+            margin-bottom: 32px;
+            max-width: 600px;
+        }
+
+        .btn-primary {
+            background: #78350f;
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #92400e;
+        }
+
+        .section {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 64px 16px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .category-card {
+            cursor: pointer;
+        }
+
+        .category-img {
+            position: relative;
+            height: 320px;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .category-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .category-card:hover .category-img img {
+            transform: scale(1.05);
+        }
+
+        .category-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+        }
+
+        .category-text {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 24px;
+            color: white;
+        }
+
+        .category-text h3 {
+            font-size: 24px;
+            font-family: serif;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .products-section {
+            background: #fffbeb;
+            padding: 64px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            font-family: serif;
+            font-weight: bold;
+            color: #78350f;
+            margin-bottom: 16px;
+        }
+
+        .section-title p {
+            color: #374151;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 20px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-img {
+            position: relative;
+            height: 384px;
+            overflow: hidden;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+
+        .heart-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: white;
+            border: none;
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background 0.3s;
+        }
+
+        .heart-btn:hover {
+            background: #fffbeb;
+        }
+
+        .product-info {
+            padding: 24px;
+        }
+
+        .product-category {
+            font-size: 12px;
+            color: #b45309;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #78350f;
+        }
+
+        .btn-add {
+            background: #78350f;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .btn-add:hover {
+            background: #92400e;
+        }
+
+        .about-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .about-section h2 {
+            font-size: 36px;
+            font-family: serif;
+            font-weight: bold;
+            color: #78350f;
+            margin-bottom: 24px;
+        }
+
+        .about-section p {
+            color: #374151;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .btn-outline {
+            color: #78350f;
+            border: 2px solid #78350f;
+            background: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: #78350f;
+            color: white;
+        }
+
+        .about-img {
+            height: 384px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        footer {
+            background: #78350f;
+            color: white;
+            padding: 48px 0;
+        }
+
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .footer-grid h3, .footer-grid h4 {
+            margin-bottom: 16px;
+        }
+
+        .footer-grid h3 {
+            font-size: 20px;
+            font-family: serif;
+        }
+
+        .footer-grid p, .footer-grid a {
+            color: #fef3c7;
+            font-size: 14px;
+        }
+
+        .footer-grid ul {
+            list-style: none;
+        }
+
+        .footer-grid li {
+            margin-bottom: 8px;
+        }
+
+        .footer-grid a {
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-grid a:hover {
+            color: white;
+        }
+
+        .newsletter {
+            display: flex;
+        }
+
+        .newsletter input {
+            flex: 1;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 14px;
+        }
+
+        .newsletter button {
+            background: #b45309;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .newsletter button:hover {
+            background: #d97706;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #92400e;
+            padding-top: 32px;
+            text-align: center;
+            font-size: 14px;
+            color: #fef3c7;
+        }
+
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .about-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-btn {
+                display: block;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Banner -->
+    <div class="banner">
+        Free Shipping on Orders Over $200 | Authentic Handcrafted Pashminas
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <button class="menu-btn" onclick="toggleMenu()">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+
+            <div class="logo">PASHTUSH</div>
+
+            <nav id="desktopNav">
+                <button>Pashmina Shawls</button>
+                <button>Scarves</button>
+                <button>Wraps</button>
+                <button>Stoles</button>
+                <button>Men's Collection</button>
+                <button>Gift Sets</button>
+            </nav>
+
+            <div class="icons">
+                <button class="icon-btn">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+                <button class="icon-btn">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+                <button class="icon-btn">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </button>
+                <button class="icon-btn">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <button>Pashmina Shawls</button>
+            <button>Scarves</button>
+            <button>Wraps</button>
+            <button>Stoles</button>
+            <button>Men's Collection</button>
+            <button>Gift Sets</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Timeless Elegance</h1>
+            <p>Discover our collection of handcrafted pashminas and cashmere scarves, woven by artisans in the Himalayas.</p>
+            <button class="btn-primary">Shop Collection</button>
+        </div>
+    </section>
+
+    <!-- Category Highlights -->
+    <section class="section">
+        <div class="category-grid">
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1601924357840-3b57c0c8d7ec?w=600&h=800&fit=crop" alt="Pashmina Shawls">
+                    <div class="category-overlay"></div>
+                    <div class="category-text">
+                        <h3>Pashmina Shawls</h3>
+                        <p>Explore Now →</p>
+                    </div>
+                </div>
+            </div>
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1584249339917-c25f1ba8e808?w=600&h=800&fit=crop" alt="Silk Scarves">
+                    <div class="category-overlay"></div>
+                    <div class="category-text">
+                        <h3>Silk Scarves</h3>
+                        <p>Explore Now →</p>
+                    </div>
+                </div>
+            </div>
+            <div class="category-card">
+                <div class="category-img">
+                    <img src="https://images.unsplash.com/photo-1590735213920-68192a487bc2?w=600&h=800&fit=crop" alt="Gift Sets">
+                    <div class="category-overlay"></div>
+                    <div class="category-text">
+                        <h3>Gift Sets</h3>
+                        <p>Explore Now →</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="products-section">
+        <div class="section">
+            <div class="section-title">
+                <h2>Bestsellers</h2>
+                <p>Our most loved pieces, handpicked for their exceptional quality and timeless design</p>
+            </div>
+
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section">
+        <div class="about-section">
+            <div>
+                <h2>Crafted with Heritage</h2>
+                <p>Each piece in our collection is meticulously handwoven by skilled artisans in the Kashmir Valley, using techniques passed down through generations.</p>
+                <p>We source only the finest cashmere and pashmina fibers, ensuring every shawl, scarf, and wrap meets our exacting standards of quality and luxury.</p>
+                <button class="btn-outline">Our Story</button>
+            </div>
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1600003014755-ba79a7a17d92?w=800&h=600&fit=crop" alt="Artisan weaving">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div>
+                    <h3>PASHTUSH</h3>
+                    <p>Authentic handcrafted pashminas and luxury accessories</p>
+                </div>
+                <div>
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="#">Shawls</a></li>
+                        <li><a href="#">Scarves</a></li>
+                        <li><a href="#">Wraps</a></li>
+                        <li><a href="#">Gift Sets</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>About</h4>
+                    <ul>
+                        <li><a href="#">Our Story</a></li>
+                        <li><a href="#">Artisans</a></li>
+                        <li><a href="#">Quality</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for exclusive offers</p>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Email address">
+                        <button>Join</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Pashtush. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: 'Classic Pashmina Shawl',
+                price: 299,
+                image: 'https://images.unsplash.com/photo-1601924357840-3b57c0c8d7ec?w=400&h=500&fit=crop',
+                category: 'Shawls'
+            },
+            {
+                id: 2,
+                name: 'Embroidered Silk Scarf',
+                price: 189,
+                image: 'https://images.unsplash.com/photo-1584249339917-c25f1ba8e808?w=400&h=500&fit=crop',
+                category: 'Scarves'
+            },
+            {
+                id: 3,
+                name: 'Cashmere Wrap',
+                price: 349,
+                image: 'https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=400&h=500&fit=crop',
+                category: 'Wraps'
+            },
+            {
+                id: 4,
+                name: 'Luxury Stole',
+                price: 259,
+                image: 'https://images.unsplash.com/photo-1596783968026-3c2f6f2a4c17?w=400&h=500&fit=crop',
+                category: 'Stoles'
+            },
+            {
+                id: 5,
+                name: 'Floral Pashmina',
+                price: 319,
+                image: 'https://images.unsplash.com/photo-1590735213920-68192a487bc2?w=400&h=500&fit=crop',
+                category: 'Shawls'
+            },
+            {
+                id: 6,
+                name: 'Solid Color Scarf',
+                price: 169,
+                image: 'https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=400&h=500&fit=crop',
+                category: 'Scarves'
+            }
+        ];
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="${product.image}" alt="${product.name}">
+                        <button class="heart-btn">
+                            <svg width="20" height="20" fill="none" stroke="#78350f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="product-info">
+                        <p class="product-category">${product.category}</p>
+                        <h3 class="product-name">${product.name}</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$${product.price}</span>
+                            <button class="btn-add">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        renderProducts();
+    </script>
+</body>
+</html>
